@@ -1,4 +1,4 @@
-#Francia para hacer la parte de Interfaz en el repositorio, ya Dostin dejo listos Biblioteca (que guarda y lee el JSON) y Validaciones (que revisa que los datos estén bien). Tú no tienes que tocar el archivo JSON ni hacer validaciones manuales, solo conectar los dos módulos así:
+#Francia para hacer la parte de Interfaz en el repositorio, ya Dostin dejo lista la Biblioteca (que guarda y lee el JSON) y yo ya hice la parte de Validaciones (que revisa que los datos estén bien). Tú no tienes que tocar el archivo JSON ni hacer validaciones manuales, solo conectar los dos módulos así:
 # 1. Funciones que vas a usar:
 # Validaciones.validar_slot(titulo, contenido, tipo="notitaalmargen")
 # Recibe: titulo (str), contenido (str), tipo (str, opcional).
