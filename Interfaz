@@ -1,1 +1,47 @@
+#Francia para hacer la parte de Interfaz en el repositorio, ya Dostin dejo listos Biblioteca (que guarda y lee el JSON) y Validaciones (que revisa que los datos estén bien). Tú no tienes que tocar el archivo JSON ni hacer validaciones manuales, solo conectar los dos módulos así:
+# 1. Funciones que vas a usar:
+# Validaciones.validar_slot(titulo, contenido, tipo="notitaalmargen")
+# Recibe: titulo (str), contenido (str), tipo (str, opcional).
+# Devuelve: (es_valido, mensaje_error, datos_limpios) -> un booleano, un texto con el error si falló, y un diccionario {"titulo": ..., "contenido": ..., "tipo": ...} ya limpio si todo está bien.
+# Biblioteca.crear(titulo, contenido, tipo="notitaalmargen")
+# Recibe: los datos ya validados.
+# Devuelve: el diccionario del slot creado con id y fecha automáticos.
+# Biblioteca.listar()
+# Devuelve: la lista de todos los slots guardados (cada uno es un dict con id, titulo, contenido, tipo, fecha).
+# 2. Flujo obligatorio:
+# Cuando el usuario quiera crear una nota, primero pasa los datos por validar_slot. Solo si es_valido es True, llamas a Biblioteca.crear(...) usando datos_limpios. Si es False, muestras mensaje_error.
+# 3. Código base para importar ambos archivos (como no tienen .py en el repositorio, se cargan así):
+# Python
+# from pathlib import Path
+# import importlib.util
 
+
+# def cargar_modulo(nombre: str, ruta_archivo: Path):
+#    spec = importlib.util.spec_from_file_location(nombre, ruta_archivo)
+#    if spec is None or spec.loader is None:
+#        raise ImportError(f"No se pudo cargar {ruta_archivo}")
+#    modulo = importlib.util.module_from_spec(spec)
+#    spec.loader.exec_module(modulo)
+#    return modulo
+
+
+# BASE_DIR = Path(__file__).resolve().parent
+# biblioteca = cargar_modulo("biblioteca", BASE_DIR / "Biblioteca")
+# validaciones = cargar_modulo("validaciones", BASE_DIR / "Validaciones")
+
+
+# Ejemplo al crear un slot desde tu menú/interfaz:
+# def crear_desde_interfaz(titulo: str, contenido: str, tipo: str = "notitaalmargen"):
+#    es_valido, error, datos = validaciones.validar_slot(titulo, contenido, tipo)
+#    if not es_valido:
+#        print(f"Error: {error}")
+#        return
+
+#    slot = biblioteca.crear(
+#        titulo=datos["titulo"],
+#        contenido=datos["contenido"],
+#        tipo=datos["tipo"],
+#    )
+
+# Ya lo demas quedaria en tus manos, espero que se entienda xd
+    print(f"Guardado correctamente (ID: {slot['id']})")
