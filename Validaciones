@@ -1,42 +1,31 @@
 #Validaciones
-from pathlib import Path
-import importlib.util
-
-from validaciones import validar_slot
-
-
-def _cargar_modulo(nombre: str, ruta_archivo: Path):
-    spec = importlib.util.spec_from_file_location(nombre, ruta_archivo)
-    if spec is None or spec.loader is None:
-        raise ImportError(f"No se pudo cargar el módulo desde {ruta_archivo}")
-    modulo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modulo)
-    return modulo
+TIPOS_PERMITIDOS = {"notitaalmargen"}
+MAX_TITULO = 120
+MAX_CONTENIDO = 5000
 
 
-BASE_DIR = Path(__file__).resolve().parent
-biblioteca = _cargar_modulo("biblioteca", BASE_DIR / "Biblioteca")
+def validar_slot(titulo: str, contenido: str, tipo: str = "notitaalmargen") -> tuple[bool, str, dict]:
+    if not isinstance(titulo, str) or not titulo.strip():
+        return False, "El título no puede estar vacío ni contener solo espacios.", {}
 
+    titulo_limpio = titulo.strip()
+    if len(titulo_limpio) > MAX_TITULO:
+        return False, f"El título supera el límite de {MAX_TITULO} caracteres.", {}
 
-def manejar_crear_nota(titulo: str, contenido: str, tipo: str = "notitaalmargen") -> None:
-    es_valida, mensaje_error, datos = validar_slot(titulo, contenido, tipo)
-    if not es_valida:
-        print(f"[Error de validación] {mensaje_error}")
-        return
+    if not isinstance(contenido, str) or not contenido.strip():
+        return False, "El contenido no puede estar vacío ni contener solo espacios.", {}
 
-    slot_creado = biblioteca.crear(
-        titulo=datos["titulo"],
-        contenido=datos["contenido"],
-        tipo=datos["tipo"],
-    )
-    print(f"Slot guardado con ID: {slot_creado['id']}")
+    contenido_limpio = contenido.strip()
+    if len(contenido_limpio) > MAX_CONTENIDO:
+        return False, f"El contenido supera el límite de {MAX_CONTENIDO} caracteres.", {}
 
+    if not isinstance(tipo, str) or tipo not in TIPOS_PERMITIDOS:
+        permitidos = ", ".join(sorted(TIPOS_PERMITIDOS))
+        return False, f"Tipo de slot no válido '{tipo}'. Tipos permitidos: {permitidos}.", {}
 
-def manejar_listar_notas() -> None:
-    notas = biblioteca.listar()
-    if not notas:
-        print("No hay slots guardados.")
-        return
-
-    for nota in notas:
-        print(f"- [{nota['tipo']}] {nota['titulo']} ({nota['fecha']}): {nota['contenido']}")
+    datos_limpios = {
+        "titulo": titulo_limpio,
+        "contenido": contenido_limpio,
+        "tipo": tipo,
+    }
+    return True, "", datos_limpios
