@@ -1,21 +1,30 @@
 #Biblioteca
 import json
 import uuid
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 ARCHIVO = Path("bibliotecaDusu.json")
 
-def guardarC(notas): 
-    with open(ARCHIVO,"w",encoding="utf-8") as f:
-        json.dump(notas,f, indent=2, ensure_ascii=False)
+
+def guardarC(notas):
+    with open(ARCHIVO, "w", encoding="utf-8") as f:
+        json.dump(notas, f, indent=2, ensure_ascii=False)
+
+
 def leer():
     if not ARCHIVO.exists():
         return []
-    texto = ARCHIVO.read_text(encoding="utf-8")
-    if texto == "":
+    texto = ARCHIVO.read_text(encoding="utf-8").strip()
+    if not texto:
         return []
-    return json.loads(texto)
+    try:
+        datos = json.loads(texto)
+    except json.JSONDecodeError:
+        return []
+    return datos if isinstance(datos, list) else []
+
+
 def crear(titulo, contenido, tipo="notitaalmargen"):
     lista = leer()
     nota = {
@@ -28,5 +37,7 @@ def crear(titulo, contenido, tipo="notitaalmargen"):
     lista.append(nota)
     guardarC(lista)
     return nota
+
+
 def listar():
     return leer()
