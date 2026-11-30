@@ -5,7 +5,7 @@ mmmmmmm
 
 ## hola
 # saludations dear people, this proyect is pregnat
-_lo enbarazo dostin con un JSON_
+_lo embarazo dostin con un JSON_
 =======
 # Francia llena esta parte :D
 saludations dear people, this proyect is pregnat
