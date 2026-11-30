@@ -7,6 +7,7 @@ mmmmmmm
 # saludations dear people, this proyect is pregnat
 _lo embarazo dostin con un JSON_
 ### $nota de dostin$ no es posible que yo lo haya embarazado, no soy proyecfilico
+quien lo afirma, tu? Quien quita que tengas esos gustos, ya de por si eres mecanofilico 
 =======
 # Francia llena esta parte :D
 saludations dear people, this proyect is pregnat
