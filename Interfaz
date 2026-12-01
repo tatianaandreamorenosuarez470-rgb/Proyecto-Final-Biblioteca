@@ -1,47 +1,112 @@
-#Francia para hacer la parte de Interfaz en el repositorio, ya Dostin dejo lista la Biblioteca (que guarda y lee el JSON) y yo ya hice la parte de Validaciones (que revisa que los datos estén bien). Tú no tienes que tocar el archivo JSON ni hacer validaciones manuales, solo conectar los dos módulos así:
-# 1. Funciones que vas a usar:
-# Validaciones.validar_slot(titulo, contenido, tipo="notitaalmargen")
-# Recibe: titulo (str), contenido (str), tipo (str, opcional).
-# Devuelve: (es_valido, mensaje_error, datos_limpios) -> un booleano, un texto con el error si falló, y un diccionario {"titulo": ..., "contenido": ..., "tipo": ...} ya limpio si todo está bien.
-# Biblioteca.crear(titulo, contenido, tipo="notitaalmargen")
-# Recibe: los datos ya validados.
-# Devuelve: el diccionario del slot creado con id y fecha automáticos.
-# Biblioteca.listar()
-# Devuelve: la lista de todos los slots guardados (cada uno es un dict con id, titulo, contenido, tipo, fecha).
-# 2. Flujo obligatorio:
-# Cuando el usuario quiera crear una nota, primero pasa los datos por validar_slot. Solo si es_valido es True, llamas a Biblioteca.crear(...) usando datos_limpios. Si es False, muestras mensaje_error.
-# 3. Código base para importar ambos archivos (como no tienen .py en el repositorio, se cargan así):
-# Python
-# from pathlib import Path
-# import importlib.util
+from pathlib import Path
+import importlib.util
+from importlib.machinery import SourceFileLoader
 
 
-# def cargar_modulo(nombre: str, ruta_archivo: Path):
-#    spec = importlib.util.spec_from_file_location(nombre, ruta_archivo)
-#    if spec is None or spec.loader is None:
-#        raise ImportError(f"No se pudo cargar {ruta_archivo}")
-#    modulo = importlib.util.module_from_spec(spec)
-#    spec.loader.exec_module(modulo)
-#    return modulo
+# CARGAR MODULOS
+def cargar_modulo(nombre, ruta_archivo):
+    cargador = SourceFileLoader(nombre, str(ruta_archivo))
+    spec = importlib.util.spec_from_loader(nombre, cargador)
+
+    if spec is None or spec.loader is None:
+        raise ImportError("No se pudo cargar el modulo: " + nombre)
+
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+
+    return modulo
 
 
-# BASE_DIR = Path(__file__).resolve().parent
-# biblioteca = cargar_modulo("biblioteca", BASE_DIR / "Biblioteca")
-# validaciones = cargar_modulo("validaciones", BASE_DIR / "Validaciones")
+BASE_DIR = Path(__file__).resolve().parent
+
+biblioteca = cargar_modulo("biblioteca", BASE_DIR / "Biblioteca")
+validaciones = cargar_modulo("validaciones", BASE_DIR / "Validaciones")
 
 
-# Ejemplo al crear un slot desde tu menú/interfaz:
-# def crear_desde_interfaz(titulo: str, contenido: str, tipo: str = "notitaalmargen"):
-#    es_valido, error, datos = validaciones.validar_slot(titulo, contenido, tipo)
-#    if not es_valido:
-#        print(f"Error: {error}")
-#        return
+# CREAR NOTA
+def crear_nota():
+    print("\n========== CREAR NOTA ==========")
 
-#    slot = biblioteca.crear(
-#        titulo=datos["titulo"],
-#        contenido=datos["contenido"],
-#        tipo=datos["tipo"],
-#    )
+    titulo = input("Ingrese el titulo: ")
 
-# Ya lo demas quedaria en tus manos, espero que se entienda xd
-    print(f"Guardado correctamente (ID: {slot['id']})")
+    print("\nEscriba el contenido de la nota.")
+    print("Para terminar, presione ENTER en una linea vacia.")
+
+    lineas = []
+
+    while True:
+        linea = input()
+
+        if linea == "":
+            break
+
+        lineas.append(linea)
+
+    contenido = "\n".join(lineas)
+
+    es_valido, error, datos = validaciones.validar_slot(
+        titulo, contenido
+    )
+
+    if es_valido:
+        slot = biblioteca.crear(
+            datos["titulo"],
+            datos["contenido"],
+            datos["tipo"]
+        )
+
+        print("\nNota guardada correctamente.")
+        print("ID:", slot["id"])
+
+    else:
+        print("\nError:", error)
+
+
+# CONSULTAR NOTAS
+def consultar_notas():
+    print("\n========== NOTAS GUARDADAS ==========")
+
+    notas = biblioteca.listar()
+
+    if len(notas) == 0:
+        print("No hay notas guardadas.")
+    else:
+        for nota in notas:
+            print("\n--------------------------------")
+            print("Titulo:", nota["titulo"])
+            print("Contenido:")
+            print(nota["contenido"])
+            print("Tipo:", nota["tipo"])
+            print("Fecha:", nota["fecha"])
+            print("ID:", nota["id"])
+
+
+# MENU PRINCIPAL
+def menu():
+    opcion = ""
+
+    while opcion != "3":
+        print("\n================================")
+        print("       BIBLIOTECA RUSTICA")
+        print("================================")
+        print("1. Crear una nueva nota")
+        print("2. Consultar notas guardadas")
+        print("3. Salir")
+        print("================================")
+
+        opcion = input("Seleccione una opcion: ")
+
+        if opcion == "1":
+            crear_nota()
+
+        elif opcion == "2":
+            consultar_notas()
+
+        elif opcion == "3":
+            print("\nGracias por utilizar Biblioteca Rustica.")
+
+        else:
+            print("\nOpcion incorrecta. Intente nuevamente.")
+
+
+menu()
