@@ -32,9 +32,9 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 
 | Archivo | Descripción |
 |---|---|
-| Biblioteca | Administra la creación, lectura y almacenamiento de las notas. |
-| Validaciones | Comprueba que los datos ingresados sean correctos. |
-| Interfaz | Permite al usuario interactuar con el programa mediante un menú. |
+| Biblioteca.py | Administra la creación, lectura y almacenamiento de las notas. |
+| Validaciones.py | Comprueba que los datos ingresados sean correctos. |
+| Interfaz.py | Permite al usuario interactuar con el programa mediante un menú. |
 | README.md | Contiene la documentación del proyecto. |
 | ejecutador.bat | permite ejecutar fácilmente el proyecto. |
 
