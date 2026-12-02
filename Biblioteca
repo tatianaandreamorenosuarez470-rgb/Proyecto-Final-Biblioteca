@@ -38,6 +38,17 @@ def crear(titulo, contenido, tipo="notitaalmargen"):
     guardarC(lista)
     return nota
 
+def borrar(id_NotaE):
+    lista=listar()
+    
+    for nota in lista:
+        if nota["id"] == id_NotaE:
+            lista.remove(nota)
+            guardarC(lista)
+            return nota
+
+    return None
+
 
 def listar():
     return leer()
