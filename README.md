@@ -1,4 +1,3 @@
-[MANUAL DE USUARIO - BIBLIOTECA RUSTICA .pdf](https://github.com/user-attachments/files/35752539/MANUAL.DE.USUARIO.-.BIBLIOTECA.RUSTICA.pdf)
 # BIBLIOTECA RÚSTICA
 
 ## Descripción
@@ -54,6 +53,7 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 3. Ejecutar el programa.
 
 4. Seleccionar una opción del menú y seguir las instrucciones dadas por la interfaz (cualquier duda consultar el manual de usuario).
+   [MANUAL DE USUARIO - BIBLIOTECA RUSTICA .pdf](https://github.com/user-attachments/files/35752539/MANUAL.DE.USUARIO.-.BIBLIOTECA.RUSTICA.pdf)
 
 ## Integrantes
 
