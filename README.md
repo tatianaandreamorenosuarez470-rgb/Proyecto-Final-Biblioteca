@@ -35,7 +35,7 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 | Validaciones | Comprueba que los datos ingresados sean correctos. |
 | Interfaz | Permite al usuario interactuar con el programa mediante un menú. |
 | README.md | Contiene la documentación del proyecto. |
-| Ejecutador.bat | permite ejecutar fácilmente el proyecto. |
+| ejecutador.bat | permite ejecutar fácilmente el proyecto. |
 
 ## Requisitos
 
@@ -47,11 +47,11 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 
 1. Descargar el archivo    zip    del proyecto.
    
-3. Ingresar a la carpeta del proyecto.
+2. Ingresar a la carpeta del proyecto.
 
-4. Ejecutar el programa.
+3. Ejecutar el programa.
 
-5. Seleccionar una opción del menú y seguir las instrucciones dadas por la interfaz (cualquier duda consultar el manual de usuario).
+4. Seleccionar una opción del menú y seguir las instrucciones dadas por la interfaz (cualquier duda consultar el manual de usuario).
 
 ## Integrantes
 
