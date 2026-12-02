@@ -35,7 +35,7 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 | Validaciones | Comprueba que los datos ingresados sean correctos. |
 | Interfaz | Permite al usuario interactuar con el programa mediante un menú. |
 | README.md | Contiene la documentación del proyecto. |
-| Ejecutado.bat | permite ejecutar fácilmente el proyecto. |
+| Ejecutador.bat | permite ejecutar fácilmente el proyecto. |
 
 ## Requisitos
 
