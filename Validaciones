@@ -11,7 +11,7 @@ def validar_slot(titulo: str, contenido: str, tipo: str = "notitaalmargen") -> t
     titulo_limpio = titulo.strip()
     if len(titulo_limpio) > MAX_TITULO:
         return False, f"El título supera el límite de {MAX_TITULO} caracteres.", {}
-
+   
     if not isinstance(contenido, str) or not contenido.strip():
         return False, "El contenido no puede estar vacío ni contener solo espacios.", {}
 
