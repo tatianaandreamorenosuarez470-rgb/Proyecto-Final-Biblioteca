@@ -111,13 +111,14 @@ def eliminar_nota():
 def menu():
     opcion = ""
 
-    while opcion != "3":
+    while opcion != "4":
         print("\n================================")
         print("       BIBLIOTECA RUSTICA")
         print("================================")
         print("1. Crear una nueva nota")
         print("2. Consultar notas guardadas")
-        print("3. Salir")
+        print("3. Eliminar una nota")
+        print("4. Salir")
         print("================================")
 
         opcion = input("Seleccione una opcion: ")
@@ -129,6 +130,9 @@ def menu():
             consultar_notas()
 
         elif opcion == "3":
+            eliminar_nota()
+
+        elif opcion == "4":
             print("\nGracias por utilizar Biblioteca Rustica.")
 
         else:
