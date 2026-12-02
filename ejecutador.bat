@@ -1,3 +1,3 @@
 @echo off
-python Interfaz.py
+py Interfaz.py
 pause
