@@ -44,19 +44,13 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 
 ## Instalación y ejecución
 
-1. Clonar el repositorio:
+1. Descargar el archivo    zip    del proyecto.
+   
+3. Ingresar a la carpeta del proyecto.
 
-   `git clone https://github.com/tatianaandreamorenosuarez470-rgb/Proyecto-Final-Biblioteca.git`
+4. Ejecutar el programa.
 
-2. Ingresar a la carpeta del proyecto.
-
-3. Ejecutar el programa desde la terminal:
-
-   `python Interfaz`
-
-   Si el archivo tiene extensión `.py`, utilizar `python Interfaz.py`.
-
-4. Seleccionar una opción del menú y seguir las instrucciones.
+5. Seleccionar una opción del menú y seguir las instrucciones dadas por la interfaz (cualquier duda consultar el manual de usuario).
 
 ## Integrantes
 
