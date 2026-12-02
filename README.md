@@ -16,7 +16,7 @@ El sistema utiliza un archivo JSON para almacenar los registros de manera persis
 - Consulta de las notas guardadas.
 - Generación automática de identificadores únicos.
 - Registro de la fecha de creación de cada nota.
-- eliminar notas que ya no se requieran 
+- Eliminar notas que ya no se requieran. 
 
 ## Tecnologías utilizadas
 
