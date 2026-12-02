@@ -98,14 +98,28 @@ def eliminar_nota():
 
     id_nota = input("\nIngrese el ID de la nota que desea eliminar: ")
 
-    nota_eliminada = biblioteca.borrar(id_nota)
+    # Buscar la nota antes de eliminarla
+    nota_encontrada = None
 
-    if nota_eliminada is not None:
-        print("\nNota eliminada correctamente.")
-        print("Titulo:", nota_eliminada["titulo"])
-    else:
+    for nota in notas:
+        if nota["id"] == id_nota:
+            nota_encontrada = nota
+            break
+
+    if nota_encontrada is None:
         print("\nNo se encontro ninguna nota con ese ID.")
+        return
 
+    print("\nNota seleccionada:", nota_encontrada["titulo"])
+    confirmacion = input("¿Esta seguro de que desea eliminarla? (S/N): ")
+
+    if confirmacion.strip().lower() == "s":
+        nota_eliminada = biblioteca.borrar(id_nota)
+
+        if nota_eliminada is not None:
+            print("\nNota eliminada correctamente.")
+    else:
+        print("\nEliminacion cancelada. La nota sigue guardada.")
 
 # MENU PRINCIPAL
 def menu():
