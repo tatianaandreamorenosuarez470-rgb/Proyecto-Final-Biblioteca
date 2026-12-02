@@ -44,9 +44,7 @@ def crear_nota():
 
     contenido = "\n".join(lineas)
 
-    es_valido, error, datos = validaciones.validar_slot(
-        titulo, contenido
-    )
+    es_valido, error, datos = validaciones.validar_slot(titulo, contenido)
 
     if es_valido:
         slot = biblioteca.crear(
@@ -79,6 +77,34 @@ def consultar_notas():
             print("Tipo:", nota["tipo"])
             print("Fecha:", nota["fecha"])
             print("ID:", nota["id"])
+
+
+# ELIMINAR NOTA
+def eliminar_nota():
+    print("\n========== ELIMINAR NOTA ==========")
+
+    notas = biblioteca.listar()
+
+    if len(notas) == 0:
+        print("No hay notas guardadas para eliminar.")
+        return
+
+    print("\nNotas disponibles:")
+
+    for nota in notas:
+        print("\n--------------------------------")
+        print("Titulo:", nota["titulo"])
+        print("ID:", nota["id"])
+
+    id_nota = input("\nIngrese el ID de la nota que desea eliminar: ")
+
+    nota_eliminada = biblioteca.borrar(id_nota)
+
+    if nota_eliminada is not None:
+        print("\nNota eliminada correctamente.")
+        print("Titulo:", nota_eliminada["titulo"])
+    else:
+        print("\nNo se encontro ninguna nota con ese ID.")
 
 
 # MENU PRINCIPAL
