@@ -29,4 +29,3 @@ def validar_slot(titulo: str, contenido: str, tipo: str = "notitaalmargen") -> t
         "tipo": tipo,
     }
     return True, "", datos_limpios
-# lol
